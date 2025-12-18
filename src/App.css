@@ -39,7 +39,7 @@ html {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 55%;
+  width: 50vw;
   background: linear-gradient(180deg,
     rgba(10,9,8,0.98) 0%,
     rgba(5,4,3,1) 50%,
@@ -51,14 +51,14 @@ html {
 .fog-left {
   left: 0;
   transform: translateX(-100%);
-  border-right: 2px solid rgba(201,162,39,0.3);
+  border-right: 2px solid rgba(201,162,39,0.5);
   box-shadow: 10px 0 60px rgba(0,0,0,0.8);
 }
 
 .fog-right {
   right: 0;
   transform: translateX(100%);
-  border-left: 2px solid rgba(201,162,39,0.3);
+  border-left: 2px solid rgba(201,162,39,0.5);
   box-shadow: -10px 0 60px rgba(0,0,0,0.8);
 }
 
@@ -186,33 +186,9 @@ html {
   }
 }
 
-/* Vertical light beam */
+/* Vertical light beam - hidden, borders handle the center line */
 .fog-beam {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 100%;
-  background: linear-gradient(180deg,
-    transparent 0%,
-    rgba(201,162,39,0.3) 20%,
-    rgba(201,162,39,0.6) 50%,
-    rgba(201,162,39,0.3) 80%,
-    transparent 100%
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.fog-gate.active .fog-beam {
-  opacity: 1;
-  animation: beam-pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes beam-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
+  display: none;
 }
 
 body {
