@@ -17,8 +17,202 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 20px;
+  scroll-padding-top: 100px;
+}
+
+/* ===== DARK SOULS 3 FOG GATE TRANSITION ===== */
+.fog-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fog-gate.active {
+  pointer-events: all;
+}
+
+.fog-left,
+.fog-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  background: linear-gradient(180deg,
+    rgba(10,9,8,0.98) 0%,
+    rgba(5,4,3,1) 50%,
+    rgba(10,9,8,0.98) 100%
+  );
+  transition: transform 0.6s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.fog-left {
+  left: 0;
+  transform: translateX(-100%);
+  border-right: 2px solid rgba(201,162,39,0.3);
+  box-shadow: 10px 0 60px rgba(0,0,0,0.8);
+}
+
+.fog-right {
+  right: 0;
+  transform: translateX(100%);
+  border-left: 2px solid rgba(201,162,39,0.3);
+  box-shadow: -10px 0 60px rgba(0,0,0,0.8);
+}
+
+.fog-gate.active .fog-left {
+  transform: translateX(0);
+}
+
+.fog-gate.active .fog-right {
+  transform: translateX(0);
+}
+
+.fog-gate.closing .fog-left {
+  transform: translateX(-100%);
+  transition-delay: 0.3s;
+}
+
+.fog-gate.closing .fog-right {
+  transform: translateX(100%);
+  transition-delay: 0.3s;
+}
+
+/* Fog particles */
+.fog-particles {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.fog-gate.active .fog-particles {
+  opacity: 1;
+}
+
+.fog-particle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: fog-drift 3s ease-in-out infinite;
+}
+
+.fog-particle:nth-child(1) { top: 10%; left: 45%; animation-delay: 0s; }
+.fog-particle:nth-child(2) { top: 30%; left: 48%; animation-delay: 0.5s; }
+.fog-particle:nth-child(3) { top: 50%; left: 46%; animation-delay: 1s; }
+.fog-particle:nth-child(4) { top: 70%; left: 50%; animation-delay: 1.5s; }
+.fog-particle:nth-child(5) { top: 85%; left: 47%; animation-delay: 0.3s; }
+
+@keyframes fog-drift {
+  0%, 100% { 
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  50% { 
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Center emblem */
+.fog-emblem {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.2, 0, 0.2, 1);
+  transition-delay: 0.2s;
+  z-index: 10;
+}
+
+.fog-gate.active .fog-emblem {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.fog-gate.closing .fog-emblem {
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.emblem-outer {
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--souls-gold);
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: emblem-glow 2s ease-in-out infinite;
+  background: rgba(10,9,8,0.9);
+}
+
+.emblem-inner {
+  width: 80px;
+  height: 80px;
+  border: 1px solid rgba(201,162,39,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-core {
+  width: 30px;
+  height: 30px;
+  background: var(--souls-gold);
+  transform: rotate(45deg);
+  box-shadow: 
+    0 0 20px var(--souls-gold),
+    0 0 40px var(--souls-ember),
+    0 0 60px rgba(201,162,39,0.5);
+}
+
+@keyframes emblem-glow {
+  0%, 100% {
+    box-shadow: 
+      0 0 30px rgba(201,162,39,0.4),
+      inset 0 0 30px rgba(0,0,0,0.5);
+  }
+  50% {
+    box-shadow: 
+      0 0 50px rgba(201,162,39,0.6),
+      inset 0 0 30px rgba(0,0,0,0.5);
+  }
+}
+
+/* Vertical light beam */
+.fog-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(201,162,39,0.3) 20%,
+    rgba(201,162,39,0.6) 50%,
+    rgba(201,162,39,0.3) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.fog-gate.active .fog-beam {
+  opacity: 1;
+  animation: beam-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes beam-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
 }
 
 body {

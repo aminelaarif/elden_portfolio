@@ -5,6 +5,33 @@ function App() {
   const [activeSection, setActiveSection] = useState('hero')
   const [isLoaded, setIsLoaded] = useState(false)
   const [visibleSections, setVisibleSections] = useState({})
+  const [fogActive, setFogActive] = useState(false)
+  const [fogClosing, setFogClosing] = useState(false)
+
+  const handleNavClick = (e, sectionId) => {
+    e.preventDefault()
+    
+    // Activate fog gate
+    setFogActive(true)
+    setFogClosing(false)
+    
+    // Scroll after fog closes
+    setTimeout(() => {
+      const element = document.getElementById(sectionId)
+      if (element) {
+        window.scrollTo(0, element.offsetTop - 80)
+      }
+      
+      // Start closing animation
+      setFogClosing(true)
+      
+      // Remove fog gate
+      setTimeout(() => {
+        setFogActive(false)
+        setFogClosing(false)
+      }, 600)
+    }, 700)
+  }
 
   useEffect(() => {
     setIsLoaded(true)
@@ -169,6 +196,27 @@ function App() {
       {/* Vignette overlay */}
       <div className="vignette-overlay" />
 
+      {/* Dark Souls 3 Fog Gate Transition */}
+      <div className={`fog-gate ${fogActive ? 'active' : ''} ${fogClosing ? 'closing' : ''}`}>
+        <div className="fog-left" />
+        <div className="fog-right" />
+        <div className="fog-beam" />
+        <div className="fog-particles">
+          <div className="fog-particle" />
+          <div className="fog-particle" />
+          <div className="fog-particle" />
+          <div className="fog-particle" />
+          <div className="fog-particle" />
+        </div>
+        <div className="fog-emblem">
+          <div className="emblem-outer">
+            <div className="emblem-inner">
+              <div className="emblem-core" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Navigation */}
       <nav className="nav-bar">
         <div className="nav-content">
@@ -176,6 +224,7 @@ function App() {
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
+              onClick={(e) => handleNavClick(e, item.toLowerCase())}
               className={`nav-link ${activeSection === item.toLowerCase() ? 'active' : ''}`}
             >
               {item}
