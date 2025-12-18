@@ -120,7 +120,7 @@ html {
 
 /* Center emblem */
 .fog-emblem {
-  position: absolute;
+  position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0);
@@ -151,6 +151,7 @@ html {
   justify-content: center;
   animation: emblem-glow 2s ease-in-out infinite;
   background: rgba(10,9,8,0.9);
+  margin-left: -8px;
 }
 
 .emblem-inner {
